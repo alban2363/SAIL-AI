@@ -1,0 +1,194 @@
+'''------------- Contrainte -------------------
+Ctrl + / ==> Commenter / décommenter une ligne selectionnée
+ Dans ce fichier nous allons énumérer les contraintes de dimension appliqué sur les coefficients qui définissent le navire :
+On s'aide de HullParameterizationOverview.pdf, le pdf qui décrit les paramètres de la coque du navire.
+'''
+# -------- Dimensions générales ------------------------------------------------------- | conditions générales sur les dimensions du navire -----------
+Ncoeff0 = 7
+
+LOA = 10   #(Valeurs fixé dans le dataset)
+# Lb =       #(Bow Taperlength and fraction of LOA)                                     | 0.05< Lb < 0.9
+# Ls =       #(Stern Taper length and fraction of LOA)                                  | 0.05 < Ls < 0.9
+# Bd =       #(largeur au millieu du navire) ===> à fixer                               |  0.0833 < Bd < 0.333 
+Dd = 0.24    #( profondeur de la coque )  ===> à fixer                                  | 0.05 < Dd < 0.25
+# Bs =       #( Beam at stern deck )                                                    | 0.0 < Bs < 1.0
+# WL =       #(Design Draft)                                                            | 0.0 < WL < 1.0
+
+#Note : si LOA et Bd fixe: alors il reste une distance d = Lb + Ls que le modèle peut répartir 
+#Dd : il faut un Dd minimum pour garantir un volume de stockage dans la partie du milieu 
+
+
+#---------- Midship Cross-section ----------- 
+Ncoeff1 = 4
+
+Bc = 3       #(Beam at Chine and fraction of LOA)                                       | 0.0 < Bc < 0.5
+# Beta =     #(Deadrise angle)                                                          | 0.0 < Beta < 45.0
+# Rc =       #(Radius of Chine)                                                         | 0.0 < RC <1.0
+# Rk =       #(Radius of Keel)                                                          | -1.0 < Rk < 1.0
+
+#Note: Cette partie doit contenir un volume de stockage suffisant pour le navire. (partie pour le stockage de la marchandise)
+
+#-------------- Bow Geometry ---------------- 
+Ncoeff2 = 9
+
+# BOW(A) = Abow             # Constants for Parabolic Bow Shape                         | -4.0 < Abow < 4.0
+# BOW(B) = Bbow             # Constants for Parabolic Bow Shape                         | -4.0 < Bbow < 4.0
+# BK = BK_z                 # Bow-Keel Intersect                                        | 0.0 < BK < 1.0
+# Kappa_BOW = Kappa_bow     # Start of keelrise – Bow                                   | 0.0 < Kappa_bow < 1.0
+# DELTA_BOW(A) = Adel_bow   # Constants to define curve for midship width               | -4.0 < Adel_bow < 4.0  
+# DELTA_BOW(B) = Bdel_bow   # Constants to define curve for midship width               | -4.0 < Bdel_bow < 4.0         
+# DRIFT(A) = Adrft          # Constants for curve that define drift angle along BOW(z)  | -4.0 < Adrft < 4.0    
+# DRIFT(B) = Bdrft          # Constants for curve that define drift angle along BOW(z)  | -4.0 < Bdrft < 4.0
+# DRIFT(C) = Cdrft          # Constants for curve that define drift angle along BOW(z)  |  0.0 < Cdrft < 4.0
+
+
+#Note :
+
+#-------------- Stern Geometry --------------- 
+Ncoeff3 = 11
+
+# bit_EP_S = bit_EP_S           # Lower stern taper bit                                 | 1 or 0
+# bit_EP_T = bit_EP_T           # Upper stern taper bit                                 | 1 or 0                       
+# TRANS(A) = Atrans             # Transom Slope                                         | -3.0 < Atrans < 5.0               
+# SK = SK_z                     # Stern-Keel Intersect                                  | 0.0 < SK < 1.0          
+# Kappa_STERN = Kappa_stern     # Start of keelrise – stern                             | 0.0 < Kappa_stern < 1.0
+# DELTA_STERN(A) = Adel_stern   # Constants to define curve for midship width           | -4.0 < Adel_stern < 4.0  
+# DELTA _STERN(B) = Bdel_stern  # Constants to define curve for midship width           | -4.0 < Bdel_stern < 4.0
+# Beta_trans = Beta_trans       # Deadrise angle for transom                            | 0.0 < Beta_trans < 60.0
+# Bc_trans = Bc_trans           # Beam at Transom Chine                                 | 0.0 < Bc_trans < 0.5
+# RC_trans = Rc_Trans           # Transom Chine Radius                                  | 0.0 < Rc_trans < 0.5
+# Rk_trans = Rk_trans           # Transom Keel Radius                                   | -1.0 < Rk_trans < 1.0  
+
+
+#Note :
+
+
+#-------------- Bulb Geometry ---------------- 
+Ncoeff4 = 14
+
+# bit_BB =                  # Bulbous Bow Bit                                           | 1 or 0
+# bit_SB =                  # Bulbous Stern Bit                                         | 1 or 0
+# Lbb =                     # Length of Bulbous Bow                                     | 0.0 < Lbb < 0.2
+# Hbb =                     # Height of BB Max Length                                   | 0.0 < Hbb < 1.0
+# Bbb =                     # Beam of BB                                                | 0.0 < Bbb < 1.0
+# Lbbm =                    # Length of Long. Bulb Curvature                            | -1.0 < Lbbm < 1.0
+# Rbb =                     # Fillet Radius for BB                                      | 0.05 < Rbb < 0.33
+# Kappa_SB =                # Start Position of Stern Bulb                              | 0.0 < Kappa_SB < 1.0
+# Lsb =                     # Length of Stern Bulb                                      | 0.0 < Lsb < 0.2
+# HsbOA = HSBOA             # Height overall of Stern Bulb                              | 0.0 < HSBOA < 1.0
+# Hsb =                     # Height of SB Max Length                                   | 0.0 < Hsb < 1.0
+# Bsb =                     # Beam of SB                                                | 0.0 < Bsb < 1.0
+# Lsbm =                    # Length of Long. Bulb Curvature                            | -1.0 < Lsbm < 1.0   
+# Rsb =                     # Fillet Radius for SB                                      | 0.05 < Rsb < 0.33
+
+
+# Note :
+
+#---------------------------------------------- Calcul des coefficients totaux pour la géométrie ----------------------------------
+Ntotal_coeff_geo =Ncoeff0 + Ncoeff1 + Ncoeff2 + Ncoeff3 + Ncoeff4
+
+
+#--------------------------------------------------  22 coeffs Hydrodynamique -----------------------------------------------------
+Ncoeff_hydro = 22
+# T =            # Actual draft [in meters]
+# WLL =          # Waterline Length [in meters]
+# VCB =          # vertical center of buoyancy [in meters]
+# Volume =       # Displaced volume [in cubic meters]
+# Ixx =          # Waterplane X axis inertia [in kg * meters]
+# VCG =          #   Vertical position of the center of gravity [in meters]
+
+# Note : (intuition) , on  ne peut pas imposer de contrainte sur les coefficients hydrodynamiques, car ils sont calculés à partir des coefficients géométriques et de la vitesse du navire.
+
+
+
+#-------------------------------------------------- Residuary Drag Coefficient at different Froude number [adimensional] ----------------------------------
+#Cw_Fn0_1
+#Cw_Fn0_15
+#Cw_Fn0_3
+#Cw_Fn0_4
+#Cw_Fn0_5
+#Cw_Fn0_6
+#Cw_Fn0_7
+#Cw_Fn0_8
+
+# Note : Il s'agit de determiner le nombre de Froude (Fn) qui s'applique le mieux à un navire de charge.
+
+#--------------------------------------------------- Residuary Wave Resistance at different Froude number [in Newtons]   ----------------------------------
+
+#Rw_Fn0_1
+#Rw_Fn0_15
+#Rw_Fn0_3
+#Rw_Fn0_4
+#Rw_Fn0_5
+#Rw_Fn0_6
+#Rw_Fn0_7
+#Rw_Fn0_8
+
+# Note : Il s'agit de determiner le nombre de Froude (Fn) qui s'applique le mieux à un navire de charge.
+
+#---- total number of coefficients ----
+print("Total number of coefficients for geometry: ", Ntotal_coeff_geo) 
+print("Total number of coefficients for hydrodynamics: ", Ncoeff_hydro)
+
+
+
+
+
+
+
+'''
+
+Annexe : (sans doute pertinente pour la suite du projet)
+
+
+https://www.heliciel.com/aerodynamique-hydrodynamique/resistance%20hydrodynamique%20avancement.htm
+
+
+-------
+Fn < 0.3
+
+Aux faibles Nombre de Froude (inferieur a 0.26) 3 cretes de faible hauteur au moins longent le bateau.
+ La résistance de vagues est peu importante et la resistance de frottement represente de 70 a 90 % de la resistance a l'avancement.
+Au dessus de 0.26 la resistance de vague augmente et l'interaction entre la vague d'etrave et la vague d'arriere intevient de maniere significative sur la resistance a l'avancement,
+par effet d'ajout ou soustraction de hauteur de cretes.
+Voyons plus en détail cette interaction:
+Le navire engendre principalement 2 trains de vagues:
+
+Des vagues d'étrave naissant a l'etrave et dont la hauteur maximum de la premiere crete se situe a 1/4 de la longueur L
+Des vagues d'arriere créées par aspiration de l'arriere du bateau, naissant a l'arriere du bateau et commençant par un creux
+Nous avons noté plus haut qu' il est possible de déterminer l'énergie contenue dans une vague par la relation:E(joule)= (1/8 )x masse volumique(kg/m3) x 9.81 x H² x L ,
+nous pouvons estimer que la resistance de vague est d'autant plus forte que le systeme de vague généré par le deplacement presente des creux (H) importants. 
+Le cumu
+Si Lf est multiple de L on à une crete de vague d'etrave qui se superpose et annule le creux du systeme naissant a l'arriere.La resistance a l'avancement passe par un minimum
+Si Lf est multiple impair de L/2 (exemple Lf X1 = L/2 ou Lf x 3 = L/2),
+ alors la vague issue de l'etrave present un creux au niveau de l'arriere du navire qui se cumule avec la vague arriere et la resistance à l'avancement passe par un maximum.
+
+
+
+-------
+
+Fn =0.4
+La longueur d'onde correspond a la longueur de la carene, la vague d'arriere est anullée par la vague d'etrave.
+C'est la vitesse limite theorique pour laquelle la carene a été dessinée.
+Le navire navigue dans sa vague, une crete a l'avant, une crete a l'arriere et le creux au milieu.
+L'augmentation de la vitesse sera accompagné d'une forte augmentation de la resistance de vague:
+
+-------
+
+Fn > 0.4
+Nombre de Froude entre 0.4 et 0.5 Le navire remonte sur sa crete d'etrave tandis que le creux se rapproche de l'arriere.
+La carene bascule et un angle apparait.
+C'est la situation la plus défavorable et la plus couteuse en resistance de vague qui peut atteindre 85 % de la resistance totale à l'avancement.
+Le navire presente une surface frontale augmentée par l'angle.
+La courbe de resistance monte en fleche pour atteindre un maximum a Fn=0.461
+
+-------
+Fn > 0.5
+Le navire est sur la crete de vague d'etrave et dégage son avant tout en retrouvant une position horizontale.
+C'est le domaine des coques planantes équipant des navires legers.
+Une surface plate sur l'arriere est prevue pour prendre appuis sur la vague sans l' enfoncer et tenir le maximum de coque hors de l'eau.
+La resistance de vague diminue fortement.
+Methode globale de calcul des resistance a l'avancement des carenes.
+
+
+'''

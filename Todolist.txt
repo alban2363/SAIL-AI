@@ -1,0 +1,18 @@
+/// TO DO LIST //
+
+
+|X| Recherche en générale
+|X| Prise en main Panda
+|X| Fabrication du module d'installation de l'env sur WSL2
+|X| Modification /Personalisation de Hullperformance.py
+|X|Vérification fonctionnement Hardware (boot/installation de l'env + content)
+|X| Etude compatibilité Hardware d'accélération de calcul par GPU ( NVIDIA /AMD/CPU) sur WSL2 Ubuntu
+|X| Prise en main Pytorch
+|X| Etudier du cahier des charges et des contraintes géométriques 
+|X| Faire fonctionner le premier modèle Machine Learning (basé sur coeff géo) + génération fichier STL 
+|X| Etudier la répartion de Rw[N], suivant Fn =0.3 et 0.4 pour déduire un cahier des charges 
+| | Etudier la répartion de Cw[N], suivant Fn =0.3 et 0.4 pour déduire un cahier des charges 
+| | Amélioration du modèle de Machine Learning avec prise en compte des coefficients Hydrodynamique Rw/ Cw à différents Fn.
+| | Test  CFD de la coque (avec/sans bulbe)
+| | Passage sur un modèle encore plus sofistiqué ?
+
